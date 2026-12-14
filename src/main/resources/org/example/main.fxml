@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.MainController"
+      spacing="10" prefWidth="650" prefHeight="500">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <!-- Верхняя панель: Выбор даты и информация о празднике -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Дата:"/>
+        <DatePicker fx:id="datePicker" prefWidth="150"/>
+        <Label fx:id="holidayLabel" text="" style="-fx-text-fill: #d32f2f; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <!-- Таблица заметок -->
+    <TableView fx:id="notesTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="numberColumn" text="№" prefWidth="50" sortable="false"/>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="150" sortable="false"/>
+            <TableColumn fx:id="textColumn" text="Содержимое" prefWidth="320" sortable="false"/>
+            <TableColumn fx:id="timeColumn" text="Время создания" prefWidth="95" sortable="true"/>
+        </columns>
+    </TableView>
+
+    <!-- Нижняя панель: Кнопки управления -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Добавить" onAction="#onAddNote" style="-fx-base: #4caf50;"/>
+        <Button text="Изменить" onAction="#onEditNote"/>
+        <Button text="Удалить" onAction="#onDeleteNote" style="-fx-base: #f44336;"/>
+        <Button text="Очистить день" onAction="#onClearDay"/>
+        <Button text="Очистить всё" onAction="#onClearAll"/>
+    </HBox>
+</VBox>
