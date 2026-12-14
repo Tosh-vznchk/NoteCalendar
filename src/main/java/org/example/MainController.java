@@ -225,7 +225,7 @@ public class MainController {
     }
 
 
-    // --- ОБРАБОТЧИКИ КНОПОК ---
+    // Кнопки
 
     @FXML
     private void onAddNote() {

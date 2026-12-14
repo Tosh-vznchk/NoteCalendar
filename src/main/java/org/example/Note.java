@@ -104,10 +104,4 @@ public class Note {
         return id.equals(other.id);
     }
 
-    /** @return {@code int} хэш по {@code id} */
-    @Override
-    public int hashCode() {
-        return id.hashCode();
-    }
-
 }
